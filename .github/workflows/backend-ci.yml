@@ -30,6 +30,8 @@ jobs:
 
     env:
       APP_ENV: testing
+      APP_LOCALE: id
+      APP_FALLBACK_LOCALE: id
       DB_CONNECTION: sqlite
       DB_DATABASE: ':memory:'
       DB_URL: ''
