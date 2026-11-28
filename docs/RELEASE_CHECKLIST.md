@@ -68,4 +68,3 @@ remain pending verification.
 
 Do not publish the draft release until the required
 release checks and approvals have been completed.
-

@@ -99,4 +99,3 @@ end-to-end testing, user acceptance testing, or SUS evaluation.
 
 Final client acceptance and adoption measurements must be
 supported by their respective documentation.
-

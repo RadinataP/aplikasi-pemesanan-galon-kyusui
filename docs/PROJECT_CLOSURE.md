@@ -85,4 +85,3 @@ Core implementation and automated testing have been completed.
 
 Formal project acceptance remains subject to confirmation
 of client approval and outstanding acceptance records.
-
