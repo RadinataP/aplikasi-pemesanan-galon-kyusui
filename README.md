@@ -680,3 +680,38 @@ Jika project ini menjadi referensi atau dasar pengembangan project lain, atribus
 **KYŪSUI — Berkah Water**  
 *Aplikasi Pemesanan Galon*  
 Dokumentasi harus diperbarui ketika fitur, konfigurasi, endpoint, atau prosedur instalasi berubah.
+
+## Dokumentasi Final dan Pengujian Otomatis
+
+### Hasil Pengujian
+
+| Pengujian | Total | Lulus | Gagal |
+|---|---:|---:|---:|
+| Laravel Backend CI | 184 | 184 | 0 |
+| Android Unit Testing | 865 | 865 | 0 |
+| **Total** | **1049** | **1049** | **0** |
+
+Hasil tersebut berasal dari pengujian GitHub Actions yang
+berhasil pada 29 November 2026 (WIB).
+
+- Backend: 1114 assertions.
+- Android: 56 test suites.
+- Android Debug Build: Successful.
+
+### GitHub Actions
+
+- [Backend CI](https://github.com/RadinataP/aplikasi-pemesanan-galon-kyusui/actions/workflows/backend-ci.yml)
+- [Android CI](https://github.com/RadinataP/aplikasi-pemesanan-galon-kyusui/actions/workflows/android-ci.yml)
+
+### Dokumentasi Proyek
+
+| Dokumen | Keterangan |
+|---|---|
+| [Project Closure](docs/PROJECT_CLOSURE.md) | Ringkasan penyelesaian proyek |
+| [Testing Summary](docs/TESTING_SUMMARY.md) | Hasil dan bukti pengujian |
+| [Release Checklist](docs/RELEASE_CHECKLIST.md) | Pemeriksaan kesiapan rilis |
+| [Panduan Release](PANDUAN-RELEASE.md) | Dokumentasi operasional |
+| [Manual Book](https://heyzine.com/flip-book/694b6e7cfa.html) | Panduan pengguna |
+
+Keberhasilan pengujian otomatis tidak menggantikan pengujian
+perangkat fisik, UAT, dan persetujuan akhir pengguna.
