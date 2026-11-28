@@ -1,0 +1,86 @@
+name: Android CI - KYUSUI
+
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-ci.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-tests:
+    name: Android Unit Testing and Debug Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;35.0.0"
+
+      - name: Verify Java and Gradle
+        run: |
+          java -version
+          bash ./gradlew --version
+
+      - name: Run Android unit tests
+        run: |
+          bash ./gradlew :app:testDebugUnitTest \
+            --no-daemon --stacktrace \
+            -PkyusuiApiBaseUrl=https://example.invalid/api/v1/
+
+      - name: Build debug APK
+        run: |
+          bash ./gradlew :app:assembleDebug \
+            --no-daemon --stacktrace \
+            -PkyusuiApiBaseUrl=https://example.invalid/api/v1/
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-unit-test-reports
+          path: |
+            android/app/build/reports/tests/
+            android/app/build/test-results/
+          retention-days: 14
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: kyusui-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
